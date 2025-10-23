@@ -1,0 +1,18 @@
+import express from "express";
+const app = express();
+
+const data = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, name: `Item ${i + 1}` }));
+
+app.get("/items", (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = 10;
+  const start = (page - 1) * limit;
+  const end = start + limit;
+  res.json({
+    page,
+    totalPages: Math.ceil(data.length / limit),
+    items: data.slice(start, end)
+  });
+});
+
+app.listen(3003, () => console.log("Pagination API on 3003"));
